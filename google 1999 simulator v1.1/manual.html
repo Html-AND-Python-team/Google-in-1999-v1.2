@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Example Manual</title>
+</head>
+
+<body>
+
+<center>
+<h1>Example User Manual</h1>
+<h3>Version 1.0 (1999)</h3>
+</center>
+
+<hr>
+
+<h2>1. Introduction</h2>
+<p>This manual explains how to use Simulator systems.</p>
+
+<h2>2. Getting Started</h2>
+<ol>
+<li>Open your web browser</li>
+<li>Type any website address</li>
+<li>Press Enter</li>
+</ol>
+
+<h2>3. Start the experience</h2>
+<ul>
+<li>You have 4 links</li>
+<li>Select 1</li>
+<li>Start to have fun</li>
+</ul>
+<h2>4. Community</h2>
+<ul>
+<li>If you post a thread and you want to remove it, follow this steps:</li>
+<li>1. click on the following link: <a href="#" onclick="copyText()">Here</a></li>
+<li>2. go to community page and click F12 (or right-click and inspetion)</li>
+<li>3. in the console part, write: allow pasting and then click enter</li>
+<li>4. last, paste the code you copied here, click enter and refresh the page. And... There isn't any messages from you!!!</li>
+</ul>
+
+<h2>5. Troubleshooting</h2>
+<p>If something does not work:</p>
+<ul>
+<li>Check your internet connection</li>
+<li>Reload the page</li>
+<li>Try again later</li>
+</ul>
+
+<h2>6. Contact</h2>
+<p><a href="https://forms.gle/YB3TKKakgQLBhQqdA">click here to contact us</a></p>
+
+<hr>
+
+<center>
+<font size="2">© 1999 Google Corporation</font><br>
+<a href="site1.html">Return to homepage</a>
+</center>
+
+
+<script>
+function copyText() {
+    const textToCopy = `localStorage.removeItem("forumThreads");`;
+    navigator.clipboard.writeText(textToCopy)
+        .then(() => alert('¡Texto copiado al portapapeles!'))
+        .catch(err => alert('Error al copiar: ' + err));
+}
+</script>
+</body>
+</html>

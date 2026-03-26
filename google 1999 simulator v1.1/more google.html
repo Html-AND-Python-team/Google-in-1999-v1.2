@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More google!</title>
+</head>
+<body bgcolor="#ffffff" text="#000000" link="#0000ff">
+
+    <center>
+        <h1>All about this version</h1>
+    </center>
+    <hr>
+    <center>
+        <p>Version: 1.2.1</p>
+        <p>IP: <span id="ip-address">loading...</span></p>
+        <p>User: <span id="numero"></span></p>
+    </center>
+    <script>
+  fetch('https://api.ipify.org?format=json')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('ip-address').textContent = data.ip;
+    })
+    .catch(error => {
+      document.getElementById('ip-address').textContent = 'Error';
+    });
+</script>
+   
+
+    <script>
+        
+        const min = 100000;
+        const max = 999999;
+        const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+        
+        // Mostrar en el HTML
+        document.getElementById("numero").innerHTML = randomNum;
+    </script>
+</body>
+</html>

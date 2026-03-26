@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Google Results</title>
+
+<style>
+body {
+    font-family: Times New Roman, serif;
+    background:white;
+    margin:0;
+    padding:20px;
+}
+
+.topbar img { width:200px; }
+
+input {
+    width:500px;
+    height:30px;
+    border:1px solid black;
+    margin-left:15px;
+    font-size:18px;
+}
+
+.result {
+    margin-top:25px;
+}
+
+.result a {
+    color:blue;
+    font-size:22px;
+    text-decoration: underline;
+}
+
+.url {
+    color:green;
+    font-size:16px;
+}
+
+.desc {
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <img src="https://f.rpp-noticias.io/2016/09/27/253508logo-4jpg.jpg?width=860&quality=80">
+    <input type="text" id="searchBox">
+</div>
+
+<p>About 1,234 results (0.12 seconds)</p>
+
+<div class="result">
+    <a href="site1.html">Google simulator - Official Site</a><br>
+    <span class="url">www.simulator.gle.com</span><br>
+    <span class="desc">The official website of the simulator.</span>
+</div>
+
+<div class="result">
+    <a href="site2.html">simulator's Resources and Links</a><br>
+    <span class="url">www.simulator.gle.com/resources</span><br>
+    <span class="desc">A directory of useful resources.</span>
+</div>
+
+<div class="result">
+    <a href="site3.html">All About Us</a><br>
+    <span class="url">www.simulator.gle.com/allaboutus</span><br>
+    <span class="desc">Learn everything about Example topics.</span>
+</div>
+
+<div class="result">
+    <a href="manual.html">Simulator User Manual</a><br>
+    <span class="url">www.simulator.gle.com/manual</span><br>
+    <span class="desc">Official usage manual and documentation.</span>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+document.getElementById("searchBox").value = params.get("q") || "";
+</script>
+
+</body>
+</html>
