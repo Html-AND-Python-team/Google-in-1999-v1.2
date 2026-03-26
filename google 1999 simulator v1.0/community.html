@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Communities</title>
+
+<style>
+body {
+    font-family: "Times New Roman", serif;
+    background-color: #ffffff;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.thread {
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.thread-title {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.thread-content {
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+input, textarea {
+    width: 100%;
+    font-family: "Times New Roman";
+    font-size: 16px;
+    margin: 5px 0;
+    box-sizing: border-box;
+}
+
+button {
+    font-family: "Times New Roman";
+    font-size: 16px;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Communities</h1>
+
+<div id="threads">
+    <div class="thread">
+        <div class="thread-title">Welcome to the forum!</div>
+        <div class="thread-content">This is a 1999 set community forum.</div>
+    </div>
+    <div class="thread">
+        <div class="thread-title">Share your Python, Html, and other languages projects</div>
+        <div class="thread-content">Feel free to discuss your programs here!</div>
+    </div>
+</div>
+
+<hr>
+
+<h2>Create a new post</h2>
+
+<input type="text" id="title" placeholder="Thread title">
+<textarea id="content" rows="4" placeholder="Write your post here..."></textarea>
+<button onclick="addThread()">Post</button>
+
+<script>
+function addThread() {
+    const title = document.getElementById("title").value.trim();
+    const content = document.getElementById("content").value.trim();
+    
+    if(title === "" || content === "") {
+        alert("Please fill in both fields.");
+        return;
+    }
+    
+    const threads = document.getElementById("threads");
+    const div = document.createElement("div");
+    div.className = "thread";
+    div.innerHTML = `<div class="thread-title">${title}</div>
+                     <div class="thread-content">${content}</div>`;
+    threads.appendChild(div);
+    
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+}
+</script>
+
+<p><a href="site2.html">Back to Resources</a></p>
+<script>
+function saveThreads() {
+    const threads = document.getElementById("threads").innerHTML;
+    localStorage.setItem("forumThreads", threads);
+}
+
+function loadThreads() {
+    const saved = localStorage.getItem("forumThreads");
+    if(saved) {
+        document.getElementById("threads").innerHTML = saved;
+    }
+}
+
+function addThread() {
+    const title = document.getElementById("title").value.trim();
+    const content = document.getElementById("content").value.trim();
+
+    if(!title || !content) { alert("Fill both fields"); return; }
+
+    const threads = document.getElementById("threads");
+    const div = document.createElement("div");
+    div.className = "thread";
+    div.innerHTML = `<div class="thread-title">${title}</div>
+                     <div class="thread-content">${content}</div>`;
+    threads.appendChild(div);
+
+    saveThreads();  // Guardamos cada nuevo hilo
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+}
+
+window.onload = loadThreads; // Cargar hilos guardados al abrir
+</script>
+
+</body>
+</html>1
