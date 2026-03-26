@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Google!</title>
+
+<style>
+body {
+    background:#ffffff;
+    font-family: Times New Roman, serif;
+    text-align:center;
+    margin-top:80px;
+}
+
+input {
+    width:300px;
+    height:22px;
+    border:1px solid black;
+}
+
+button {
+    margin:5px;
+    padding:2px 8px;
+    border:1px solid black;
+    background:#e6e6e6;
+    font-family: Times New Roman;
+}
+
+a { color: blue; }
+
+#loading {
+    display:none;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="https://f.rpp-noticias.io/2016/09/27/253508logo-4jpg.jpg?width=860&quality=80" width="276">
+
+<p>Search the web using Google</p>
+
+<form onsubmit="search(event)">
+    <input type="text" id="q"><br>
+    <button type="submit">Google Search</button>
+    <button type="button" onclick="search()">I'm feeling lucky</button>
+</form>
+
+<p><a href="more google.html">More Google!</a></p>
+<p style="font-size:12px;">Copyright ©1999 Google Inc.</p>
+
+<div id="loading">Loading results...</div>
+
+<script>
+function search(e){
+    if(e) e.preventDefault();
+
+    const q = document.getElementById("q").value;
+    const loading = document.getElementById("loading");
+
+    loading.style.display = "block";
+
+    setTimeout(()=>{
+        window.location.href = "results.html?q=" + encodeURIComponent(q);
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
